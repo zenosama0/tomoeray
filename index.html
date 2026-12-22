@@ -7,25 +7,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Lock Screen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23191124' stroke='%23dfc082' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23f6f1eb'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23130e24' stroke='%23e8b7a5' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23faf5ee'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 @font-face {
-  font-family: 'Cormorant Garamond';
-  src: url('./fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Fraunces';
+  src: url('./fonts/fraunces-latin-wght-normal.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
-  src: url('./fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  font-family: 'Fraunces';
+  src: url('./fonts/fraunces-latin-wght-italic.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Inter';
-  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Plus Jakarta Sans';
+  src: url('./fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -42,10 +42,10 @@
   --night-400: #aca0c9;
   --ivory-100: #faf5ee;
   --ivory-200: #e2daf0;
-  --lantern-300: #f3d59b;
-  --lantern-400: #e5be73;
-  --lantern-500: #cda150;
-  --rose-400: #eb94ae;
+  --accent-300: #f4d2c4;
+  --accent-400: #e8b7a5;
+  --accent-500: #d49a85;
+  --rose-400: #f07d9e;
 
   /* Semantic tokens */
   --bg-page: var(--night-950);
@@ -53,18 +53,18 @@
   --bg-elevated: var(--night-850);
   --bg-interactive: var(--night-800);
   --border-subtle: rgba(250, 245, 238, 0.1);
-  --border-strong: rgba(229, 190, 115, 0.3);
+  --border-strong: rgba(232, 183, 165, 0.3);
   --text-primary: var(--ivory-100);
   --text-body: var(--ivory-200);
   --text-muted: var(--night-400);
-  --accent: var(--lantern-400);
-  --accent-soft: var(--lantern-300);
-  --accent-hover: var(--lantern-500);
+  --accent: var(--accent-400);
+  --accent-soft: var(--accent-300);
+  --accent-hover: var(--accent-500);
   --heart: var(--rose-400);
-  --focus-ring: var(--lantern-400);
+  --focus-ring: var(--accent-400);
 
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --container-max: 1140px;
   --edge: clamp(1rem, 4vw, 2.5rem);
@@ -97,7 +97,7 @@ body.unlocked {
   line-height: 1.65;
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(ellipse 80% 50% at 85% 0%, rgba(229, 190, 115, 0.08), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 85% 0%, rgba(232, 183, 165, 0.08), transparent 60%),
     radial-gradient(ellipse 65% 45% at 10% 35%, rgba(62, 42, 108, 0.22), transparent 65%);
   color: var(--text-body);
   overflow-x: hidden;
@@ -338,8 +338,8 @@ section + section {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(95deg, rgba(11, 8, 22, 0.92) 0%, rgba(11, 8, 22, 0.72) 48%, rgba(11, 8, 22, 0.32) 100%),
-    linear-gradient(180deg, rgba(11, 8, 22, 0.35) 0%, rgba(11, 8, 22, 0.15) 50%, var(--night-950) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(11, 8, 22, 0.76) 0%, rgba(11, 8, 22, 0.45) 70%, rgba(11, 8, 22, 0.65) 100%),
+    linear-gradient(180deg, rgba(11, 8, 22, 0.35) 0%, rgba(11, 8, 22, 0.18) 50%, var(--night-950) 100%);
   pointer-events: none;
 }
 .hero-inner {
@@ -348,7 +348,8 @@ section + section {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 .hero-mark {
   display: inline-flex;
@@ -387,13 +388,13 @@ section + section {
   font-size: clamp(1rem, 2.2vw, 1.125rem);
   color: var(--text-body);
   max-width: 42ch;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
+  margin: 0 auto clamp(2rem, 5vw, 3rem);
 }
 
 .hero-stats-wrap {
   width: 100%;
   max-width: 580px;
-  margin-bottom: 2.25rem;
+  margin: 0 auto 2.25rem;
 }
 .stats-strip {
   display: grid;
@@ -698,7 +699,7 @@ section + section {
 .date-block.is-active::before {
   background: var(--accent);
   border-color: var(--accent-soft);
-  box-shadow: 0 0 0 4px rgba(229, 190, 115, 0.16);
+  box-shadow: 0 0 0 4px rgba(232, 183, 165, 0.18);
 }
 
 .timeline-date {
